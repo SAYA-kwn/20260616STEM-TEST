@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ココロ・ナビ | 心理系を志す高校生のための進路・セルフケアガイド</title>
+    <!-- Tailwind CSS for modern and simple utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter & Noto Sans JP for clear reading -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #fcfbf9; /* Warm off-white */
+            color: #3e3a36; /* Soft charcoal */
+        }
+        /* Custom scrollbar to keep layout minimal */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1ede4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dcd6cd;
+            border-radius: 3px;
+        }
+        /* Soft, calming transitions */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <header class="border-b border-stone-200/80 bg-white/75 backdrop-blur-md sticky top-0 z-30 transition-all">
+        <div class="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="switchTab('home')">
+                <span class="w-3 h-3 rounded-full bg-emerald-600/70"></span>
+                <span class="font-medium text-stone-800 tracking-wider text-sm md:text-base">ココロ・ナビ</span>
+            </div>
+            <nav class="flex space-x-1">
+                <button onclick="switchTab('home')" class="text-xs px-3 py-1.5 rounded-full hover:bg-stone-100 transition text-stone-500 font-medium tab-btn" id="btn-home">ホーム</button>
+                <button onclick="switchTab('diag')" class="text-xs px-3 py-1.5 rounded-full hover:bg-stone-100 transition text-stone-500 font-medium tab-btn" id="btn-diag">診断</button>
+                <button onclick="switchTab('jobs')" class="text-xs px-3 py-1.5 rounded-full hover:bg-stone-100 transition text-stone-500 font-medium tab-btn" id="btn-jobs">仕事</button>
+                <button onclick="switchTab('routes')" class="text-xs px-3 py-1.5 rounded-full hover:bg-stone-100 transition text-stone-500 font-medium tab-btn" id="btn-routes">進路</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-2xl w-full mx-auto px-4 py-8">
+        <!-- Home Section -->
+        <section id="tab-home" class="tab-content fade-in space-y-8">
+            <div class="text-center space-y-3 py-6">
+                <h1 class="text-xl md:text-2xl font-light text-stone-800 tracking-wide">心理士をめざす、あなたのための空間</h1>
+                <p class="text-xs md:text-sm text-stone-500 max-w-md mx-auto leading-relaxed">
+                    「道のりが長くて不安」「友達の悩みを聞きすぎて疲れてしまうかも」そんな心の霧を、静かに晴らしていく場所です。
+                </p>
+            </div>
+
+            <!-- Main Menu Buttons -->
+            <div class="grid grid-cols-1 gap-4">
+                <!-- Diagnonosis Menu -->
+                <button onclick="switchTab('diag')" class="group text-left p-5 rounded-2xl bg-white border border-stone-200/80 hover:border-emerald-300 hover:shadow-sm transition-all duration-300">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md font-medium tracking-wide">① メンタルの守り方を学ぶ</span>
+                        <span class="text-stone-300 group-hover:text-stone-500 transition-colors text-xs">→</span>
+                    </div>
+                    <h3 class="text-sm font-medium text-stone-800 mb-1">ココロの距離感診断</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed">友達の相談を聞く分岐型シミュレーション。あなたの聴き方の無意識のクセと、「共感と俯瞰」を切り替えるコツがより深く分かります。</p>
+                </button>
+
+                <!-- Job Info Menu -->
+                <button onclick="switchTab('jobs')" class="group text-left p-5 rounded-2xl bg-white border border-stone-200/80 hover:border-emerald-300 hover:shadow-sm transition-all duration-300">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md font-medium tracking-wide">② 活躍する場所を知る</span>
+                        <span class="text-stone-300 group-hover:text-stone-500 transition-colors text-xs">→</span>
+                    </div>
+                    <h3 class="text-sm font-medium text-stone-800 mb-1">お仕事・教科ガイド</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed">病院以外にも広がる心理士の職場。そこで必要な「教科」「スキル」「国家資格」をコンパクトに図解します。</p>
+                </button>
+
+                <!-- Routes Menu -->
+                <button onclick="switchTab('routes')" class="group text-left p-5 rounded-2xl bg-white border border-stone-200/80 hover:border-emerald-300 hover:shadow-sm transition-all duration-300">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md font-medium tracking-wide">③ 自分に合う進み方を選ぶ</span>
+                        <span class="text-stone-300 group-hover:text-stone-500 transition-colors text-xs">→</span>
+                    </div>
+                    <h3 class="text-sm font-medium text-stone-800 mb-1">3つの進学ルート診断</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed">「絶対に大学院まで6年間通わなきゃダメ？」そんな疑問に答える、あなたのライフプランに合わせた3つの道。</p>
+                </button>
+            </div>
+
+            <!-- AI Prompt Card -->
+            <div class="p-6 rounded-2xl bg-stone-100/70 border border-stone-200/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="space-y-1">
+                    <h4 class="text-xs font-semibold text-stone-600 tracking-wider">④ いつでも個別相談室</h4>
+                    <p class="text-xs text-stone-400">「親に学費の相談をしづらい」「私の成績でも大丈夫？」等、個人的な質問にAI先輩心理士が優しくお答えします。</p>
+                </div>
+                <button onclick="openChatWindow()" class="shrink-0 bg-stone-800 hover:bg-stone-700 text-white text-xs px-4 py-2.5 rounded-lg transition-colors duration-200">
+                    AI先輩に相談する
+                </button>
+            </div>
+        </section>
+
+        <!-- Diagnosis Section (Multi-step Branching Quiz) -->
+        <section id="tab-diag" class="tab-content fade-in space-y-6 hidden">
+            <div class="border-b border-stone-100 pb-4">
+                <h2 class="text-lg font-medium text-stone-800">ココロの距離感診断</h2>
+                <p class="text-xs text-stone-400 mt-1">選択肢の答え方で質問が変化します。友達のリアルな反応から、あなたの心のクセをより詳しく調べましょう。</p>
+            </div>
+
+            <!-- Quiz Play Ground -->
+            <div id="quiz-container" class="bg-white border border-stone-200/80 rounded-2xl overflow-hidden shadow-sm">
+                <!-- Chat Window Header -->
+                <div class="bg-stone-50 border-b border-stone-100 px-4 py-3 flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span id="quiz-header-step" class="text-xs font-medium text-stone-600">お悩み相談：Q1 / 2</span>
+                    </div>
+                    <span id="quiz-header-desc" class="text-[10px] text-stone-400">友達（Aさん）から相談されています</span>
+                </div>
+
+                <!-- Chat Messages Screen -->
+                <div id="quiz-chat-screen" class="p-5 space-y-4 min-h-[180px] bg-[#fcfcfb] overflow-y-auto">
+                    <!-- Initial Message (Will be loaded dynamically) -->
+                </div>
+
+                <!-- Choices Container -->
+                <div id="quiz-choices-container" class="p-4 border-t border-stone-100 bg-stone-50/50 space-y-2">
+                    <!-- Will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Quiz Result View (Hidden initially) -->
+            <div id="quiz-result" class="hidden bg-white border border-stone-200/80 rounded-2xl p-6 space-y-5 fade-in">
+                <div class="text-center space-y-1">
+                    <p class="text-[10px] font-bold text-emerald-600 tracking-widest uppercase">診断結果</p>
+                    <h3 id="result-type-name" class="text-base font-semibold text-stone-800"></h3>
+                </div>
+
+                <div id="result-status-block" class="p-4 rounded-xl text-xs leading-relaxed">
+                    <!-- Dynamic state status goes here -->
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-xs font-semibold text-stone-700 border-l-2 border-emerald-600 pl-2">心の守り方（共感×俯瞰のアドバイス）</h4>
+                    <p id="result-advice" class="text-xs text-stone-500 leading-relaxed"></p>
+                </div>
+
+                <div class="pt-4 border-t border-stone-100 flex justify-center">
+                    <button onclick="resetDiag()" class="text-xs text-stone-500 hover:text-stone-700 underline font-medium">もう一度試す</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jobs Section -->
+        <section id="tab-jobs" class="tab-content fade-in space-y-6 hidden">
+            <div class="border-b border-stone-100 pb-4">
+                <h2 class="text-lg font-medium text-stone-800">お仕事・教科ガイド</h2>
+                <p class="text-xs text-stone-400 mt-1">気になる「働く場所」をタップして、必要な教科、資格、リアルな1日を覗いてみましょう。</p>
+            </div>
+
+            <!-- Simple Cards Grid -->
+            <div class="grid grid-cols-2 gap-4">
+                <!-- School Card -->
+                <button onclick="openJobDetails('school')" class="text-left p-5 rounded-xl border border-stone-200 bg-white hover:border-emerald-300 transition-all duration-200 flex flex-col justify-between h-32">
+                    <span class="text-[10px] font-medium text-stone-400 uppercase tracking-widest">教育の分野</span>
+                    <h3 class="text-sm font-medium text-stone-800">学校 <span class="text-xs text-stone-400 font-light block mt-1">スクールカウンセラーなど</span></h3>
+                </button>
+
+                <!-- Hospital Card -->
+                <button onclick="openJobDetails('hospital')" class="text-left p-5 rounded-xl border border-stone-200 bg-white hover:border-emerald-300 transition-all duration-200 flex flex-col justify-between h-32">
+                    <span class="text-[10px] font-medium text-stone-400 uppercase tracking-widest">医療の分野</span>
+                    <h3 class="text-sm font-medium text-stone-800">病院 <span class="text-xs text-stone-400 font-light block mt-1">医療心理士など</span></h3>
+                </button>
+
+                <!-- Company Card -->
+                <button onclick="openJobDetails('company')" class="text-left p-5 rounded-xl border border-stone-200 bg-white hover:border-emerald-300 transition-all duration-200 flex flex-col justify-between h-32">
+                    <span class="text-[10px] font-medium text-stone-400 uppercase tracking-widest">産業の分野</span>
+                    <h3 class="text-sm font-medium text-stone-800">一般企業 <span class="text-xs text-stone-400 font-light block mt-1">産業カウンセラーなど</span></h3>
+                </button>
+
+                <!-- Court Card -->
+                <button onclick="openJobDetails('court')" class="text-left p-5 rounded-xl border border-stone-200 bg-white hover:border-emerald-300 transition-all duration-200 flex flex-col justify-between h-32">
+                    <span class="text-[10px] font-medium text-stone-400 uppercase tracking-widest">司法・犯罪の分野</span>
+                    <h3 class="text-sm font-medium text-stone-800">裁判所・鑑別所 <span class="text-xs text-stone-400 font-light block mt-1">家庭裁判所調査官など</span></h3>
+                </button>
+            </div>
+
+            <!-- Job Detail Modal (Inline implementation for simplicity and design consistency) -->
+            <div id="job-details-modal" class="hidden bg-stone-50 border border-stone-200/80 rounded-2xl p-6 space-y-6 fade-in">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <span id="job-meta" class="text-[10px] font-bold text-emerald-600 tracking-wider"></span>
+                        <h3 id="job-title" class="text-base font-medium text-stone-800 mt-1"></h3>
+                    </div>
+                    <button onclick="closeJobDetails()" class="text-xs text-stone-400 hover:text-stone-600">閉じる ✕</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-bold text-stone-400 uppercase">学ぶべき教科と内容</span>
+                        <p id="job-study" class="text-xs text-stone-600 leading-relaxed"></p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-bold text-stone-400 uppercase">必要な国家資格・ルート</span>
+                        <p id="job-license" class="text-xs text-stone-600 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-stone-200 space-y-2">
+                    <span class="text-[10px] font-bold text-stone-400 uppercase block">先輩の1日のタイムライン例</span>
+                    <div id="job-timeline" class="space-y-2">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Routes Section -->
+        <section id="tab-routes" class="tab-content fade-in space-y-6 hidden">
+            <div class="border-b border-stone-100 pb-4">
+                <h2 class="text-lg font-medium text-stone-800">3つの進学ルート診断</h2>
+                <p class="text-xs text-stone-400 mt-1">簡単な質問に答えて、あなたに合った最適な資格ルートを見つけてみましょう。</p>
+            </div>
+
+            <!-- Interactive Route Questions -->
+            <div id="route-quiz-box" class="bg-white border border-stone-200/80 rounded-2xl p-6 space-y-6 shadow-sm">
+                <p id="route-question" class="text-sm text-stone-700 leading-relaxed text-center py-4 font-medium"></p>
+                <div class="flex justify-center space-x-3">
+                    <button onclick="handleRouteAnswer(true)" class="w-24 py-2 text-xs font-medium rounded-lg bg-stone-800 text-white hover:bg-stone-700 transition-colors">はい</button>
+                    <button onclick="handleRouteAnswer(false)" class="w-24 py-2 text-xs font-medium rounded-lg border border-stone-200 text-stone-600 hover:bg-stone-50 transition-colors">いいえ</button>
+                </div>
+            </div>
+
+            <!-- Route Result Display -->
+            <div id="route-result-box" class="hidden bg-white border border-stone-200/80 rounded-2xl p-6 space-y-6 fade-in">
+                <div class="text-center space-y-1">
+                    <span class="text-[10px] font-bold text-emerald-600 tracking-wider">あなたにおすすめのルート</span>
+                    <h3 id="route-name" class="text-base font-medium text-stone-800"></h3>
+                </div>
+
+                <p id="route-description" class="text-xs text-stone-500 leading-relaxed"></p>
+
+                <div class="space-y-4">
+                    <span class="text-[10px] font-bold text-stone-400 uppercase tracking-widest block">タイムライン</span>
+                    
+                    <!-- Simple Minimalist Timeline Line -->
+                    <div class="relative pl-6 border-l border-stone-200 space-y-6 ml-3" id="route-timeline-steps">
+                        <!-- Dynamic steps go here -->
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-stone-100 flex justify-center">
+                    <button onclick="resetRouteQuiz()" class="text-xs text-stone-500 hover:text-stone-700 underline font-medium">やり直す</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating AI Chat Assistant (Always accessible button / modal popup) -->
+    <div id="chat-widget" class="fixed bottom-6 right-6 z-40 max-w-[350px] w-[calc(100vw-3rem)] pointer-events-none">
+        <!-- Floating Chat Icon (Visible state when hidden) -->
+        <button id="chat-open-btn" onclick="toggleChat()" class="pointer-events-auto ml-auto block w-12 h-12 rounded-full bg-stone-800 hover:bg-stone-700 text-white shadow-md transition-transform duration-300 hover:scale-105 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+        </button>
+
+        <!-- Chat Panel Window (Hidden state by default) -->
+        <div id="chat-window" class="hidden pointer-events-auto bg-white border border-stone-200/80 rounded-2xl shadow-xl overflow-hidden flex flex-col h-[400px]">
+            <!-- Header -->
+            <div class="bg-stone-900 text-white px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="text-xs font-medium tracking-wide">先輩心理士AI</span>
+                </div>
+                <button onclick="toggleChat()" class="text-stone-400 hover:text-white text-xs">✕</button>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 bg-[#fbfbf9] text-xs">
+                <!-- Initial Bot Message -->
+                <div class="flex items-start space-x-2 max-w-[85%]">
+                    <div class="w-5 h-5 rounded-full bg-stone-800 flex items-center justify-center text-[8px] text-white shrink-0">先</div>
+                    <div class="bg-stone-100 text-stone-700 p-2.5 rounded-xl rounded-tl-none leading-relaxed">
+                        ようこそ。進路の迷いや、勉強の進め方、メンタルの不安など、なんでも気軽に相談してくださいね。
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <form onsubmit="handleChatSubmit(event)" class="border-t border-stone-100 p-3 bg-white flex space-x-2">
+                <input id="chat-input" type="text" placeholder="例：病まないか心配..." class="flex-grow text-xs px-3 py-2 border border-stone-200 rounded-lg focus:outline-none focus:border-stone-400" autocomplete="off">
+                <button type="submit" class="bg-stone-800 hover:bg-stone-700 text-white text-xs px-3 py-2 rounded-lg transition-colors">送信</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Minimalist Calm Footer -->
+    <footer class="border-t border-stone-200/50 bg-stone-50 py-4 text-center">
+        <p class="text-[10px] text-stone-400">© 2026 ココロ・ナビ | 心理学を愛する全ての高校生へ</p>
+    </footer>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Remove active style from tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-stone-800', 'text-white');
+                btn.classList.add('text-stone-500');
+            });
+
+            // Show target tab
+            const target = document.getElementById(`tab-${tabId}`);
+            if(target) target.classList.remove('hidden');
+
+            // Apply active styles
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if(activeBtn) {
+                activeBtn.classList.add('bg-stone-800', 'text-white');
+                activeBtn.classList.remove('text-stone-500');
+            }
+
+            // If entering diagnostics, reset to step 1
+            if (tabId === 'diag') {
+                initDiag();
+            }
+        }
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            switchTab('home');
+            resetRouteQuiz();
+        };
+
+        // --- Part 1: Branching Diagnosis Logic ---
+        let currentDiagStep = "Q1";
+        let diagAnswers = {};
+
+        // Branching quiz scenarios and state tree
+        const diagTree = {
+            "Q1": {
+                desc: "友達（Aさん）から相談されています",
+                stepText: "Q1 / 2（心のファーストレスポンス）",
+                messages: [
+                    { sender: "friend", text: "「最近、部活の人間関係が本当にしんどくて……。明日も学校行きたくないな。もう全部投げ出しちゃいたいよ。」" }
+                ],
+                prompt: "— あなたの返す「言葉」を選んでください —",
+                choices: [
+                    { text: "A: 「そこまで辛かったんだね…私も悲しくなってきた。明日学校休むなら、私も一緒に休んでずっと話聞くよ！」", next: "Q2-A" },
+                    { text: "B: 「学校休むのはまずいよ。部活の人たちにちゃんと言いたいこと言ったの？一度ゆっくり話し合いなよ。」", next: "Q2-B" },
+                    { text: "C: 「学校に行きたくなくなるほど心がすり減ってるんだね。辛い気持ちはすごく伝わったよ。私にできることがあれば、いつでも話聞くからね。」", next: "Q2-C" }
+                ]
+            },
+            "Q2-A": {
+                desc: "翌日、さらに頼られました",
+                stepText: "Q2 / 2（あなたの限界値テスト）",
+                messages: [
+                    { sender: "you", text: "「そこまで辛かったんだね…明日休むなら私も一緒に休んでずっと話聞くよ！」" },
+                    { sender: "friend", text: "「ありがとう。本当に嬉しい。次の日も休んじゃったんだけど、LINEでいつでもずっと話、聞いててくれる…？」" }
+                ],
+                prompt: "— 友達の限界が見えない甘えにどう答えますか？ —",
+                choices: [
+                    { text: "A-1: 「もちろん！いつでも送ってね」と、自分の時間や勉強を犠牲にしても付き合い続ける。", result: "type-sacrifice" },
+                    { text: "A-2: 「そっか。力になりたいけれど、私は学校の授業があるから、放課後まで返事できないかもしれない。でもまた夕方に連絡するね！」と限界を優しく伝える。", result: "type-growing-boundary" }
+                ]
+            },
+            "Q2-B": {
+                desc: "正論を言ったあと...",
+                stepText: "Q2 / 2（心の逃げ道のつくり方）",
+                messages: [
+                    { sender: "you", text: "「学校休むのはまずいよ。部活の人たちにちゃんと言いたいこと言ったの？一度ゆっくり話し合いなよ。」" },
+                    { sender: "friend", text: "「話し合いなんて怖くてできないよ……。そんな簡単に言わないで。やっぱり誰も私の気持ちなんてわからないんだね……。（ぽろぽろ泣き出す）」" }
+                ],
+                prompt: "— 友達が泣いてしまいました。あなたならどうリカバーしますか？ —",
+                choices: [
+                    { text: "B-1: 「でも、逃げてたら状況は何も変わらないよ。今のままでいいの？」と解決に向けてさらに論理的に説得する。", result: "type-logic-machine" },
+                    { text: "B-2: 「ごめんね、いきなり難しい解決策を押し付けちゃったよね。話し合いなんて怖いよね。まずは辛い気持ちをゆっくり聞かせて。」と引き下がる。", result: "type-logic-adapt" }
+                ]
+            },
+            "Q2-C": {
+                desc: "相談を終えた、放課後の自宅にて",
+                stepText: "Q2 / 2（プライベートでの頭の切り替え）",
+                messages: [
+                    { sender: "you", text: "「学校に行きたくなくなるほど心がすり減ってるんだね。辛い気持ちはすごく伝わったよ。私にできることがあれば、いつでも話聞くからね。」" },
+                    { sender: "friend", text: "「じっくり聞いてくれてありがとう。少しだけ胸が軽くなった気がする。また明日、学校でね！」" }
+                ],
+                prompt: "— 家に帰り、1人の時間を過ごすあなたの心の状態は？ —",
+                choices: [
+                    { text: "C-1: 「Aさん、明日はちゃんと来られるかな。私の返答で良かったのかな…」と自分の部屋でもずっと心配してモヤモヤしている。", result: "type-hidden-stress" },
+                    { text: "C-2: 「話を聞けて良かった」と心が温かくなりつつ、お風呂に入ったり、大好きな音楽を聴いてすっかり自分の趣味の時間に没頭できている。", result: "type-pro-egg" }
+                ]
+            }
+        };
+
+        const resultDataMap = {
+            "type-sacrifice": {
+                name: "【完全自己犠牲・どっぷり同調タイプ】",
+                bgClass: "bg-red-50 text-red-700 border border-red-100",
+                status: "<strong>現在の状態：</strong> 人の悩みに超敏感で、優しすぎるあまり自分と相手の「心の敷地（境界線）」が完全にゼロになってしまっている危険な状態です。このままだと相手と一緒に倒れてしまいます。",
+                advice: "カウンセラーとして最も大切な『強い共感力』の持ち主ですが、プロは「相手の荷物を代わりに持ってあげる」のではなく、「相手が自分で荷物を持てるようになるのを横で支える」役割です。悩みを聴く前に「ここから先は自分のエリア」と心に透明なバリアを描き、自分の時間を守る練習を今から少しずつ始めましょう。"
+            },
+            "type-growing-boundary": {
+                name: "【優しきバウンダリー（境界線）開拓中タイプ】",
+                bgClass: "bg-orange-50 text-orange-700 border border-orange-100",
+                status: "<strong>現在の状態：</strong> とても高い共感性を持っていながらも、「これ以上は自分がパンクする」という限界を冷静に捉え、相手を傷つけずに優しく断る（境界線を引く）努力ができているタイプです。",
+                advice: "相手を突き放すことなく「自分の状況（授業があること）」を正直に伝えられたのは非常に素晴らしいカウンセリング技能です。普段から「自分を守ることが、結果的に長く相手を支えることにつながる」というプロのセルフケアの仕組みを理解できています。この調子で、自分も大切にする練習を続けましょう！"
+            },
+            "type-logic-machine": {
+                name: "【正論ストレート・アドバイスマシーンタイプ】",
+                bgClass: "bg-amber-50 text-amber-700 border border-amber-100",
+                status: "<strong>現在の状態：</strong> 非常に高い分析力と問題解決への情熱を持っていますが、相手が弱りきっている時にいきなり『正論』や『アドバイス』をぶつけてしまい、心を閉ざさせてしまいがちなタイプです。",
+                advice: "カウンセラーは『アドバイスをする人』ではなく、『相手の心の中に眠っている解決策を、一緒に並んで探してあげる人』です。相手が泣いたときは、解決を一旦横に置き、「まずは辛かったね」と心を満たしてあげる（共感する）ことを最優先する練習をしてみてください。それだけで、あなたの知的な分析力はより輝きます！"
+            },
+            "type-logic-adapt": {
+                name: "【気づきと軌道修正・柔軟な客観タイプ】",
+                bgClass: "bg-yellow-50 text-yellow-700 border border-yellow-100",
+                status: "<strong>現在の状態：</strong> 最初はついつい解決を焦ってアドバイスをしてしまいましたが、相手の涙や嫌な反応にすぐ気づき、「あ、押し付けちゃったな」と自分の引き出しを引っ込められた柔軟さを持っています。",
+                advice: "プロの臨床でも「見立て（アドバイス）の失敗」は必ずあります。大切なのはそれに気づいて「ごめんね」と引き下がり、もう一度相手の気持ちを聴き直すこと。あなたは自分の言動を客観的に見る（俯瞰する）高いメタ認知能力を持っています。最初の一歩を「共感」から入る意識を持つだけで、完璧な聴き手になりますよ。"
+            },
+            "type-hidden-stress": {
+                name: "【隠れストレス蓄積・共感引きずりタイプ】",
+                bgClass: "bg-blue-50 text-blue-700 border border-blue-100",
+                status: "<strong>現在の状態：</strong> 面接中（相談中）のやりとりは完璧で、非常に上手な距離感を保てていますが、相談が終わったプライベートの時間に相手の悩みを家に持って帰ってきて、1人で悶々と考えてしまうタイプです。",
+                advice: "非常に優秀なカウンセラーの素質を持っていますが、これだとプライベートが「見えないカウンセリング室」になり、じわじわと心が擦り切れてしまいます。話を聴き終わったら、「さて、これでお悩み相談室はクローズ！」と心の中で大きな鍵をガチャリと閉め、一杯の美味しいココアを飲むなど、心のリセットスイッチを作る練習をしましょう。"
+            },
+            "type-pro-egg": {
+                name: "【セルフケア万全！真のプロの卵タイプ】",
+                bgClass: "bg-emerald-50 text-emerald-700 border border-emerald-100",
+                status: "<strong>現在の状態：</strong> 相手の辛い気持ちを100%肯定しつつも、自分の限界を超えた約束はせず冷静さをキープ。さらに相談を終えたら自分のプライベートをしっかり楽しむ「心の切り替え」が自然とできている究極のバランス型です。",
+                advice: "まさに現時点でプロと同等、あるいはそれ以上の「共感×俯瞰」の素晴らしい感覚をマスターしています！大学に入ってからも、このセルフケア能力はあなたの最強の武器になります。友達の相談に乗ったあとは、ぜひ「今日も上手な距離感で人の話を聴けた自分」をたくさん褒めて、思いきりリフレッシュする習慣を続けてくださいね。"
+            }
+        };
+
+        function initDiag() {
+            currentDiagStep = "Q1";
+            diagAnswers = {};
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderDiagStep();
+        }
+
+        function renderDiagStep() {
+            const stepData = diagTree[currentDiagStep];
+            if (!stepData) return;
+
+            // Update Header
+            document.getElementById('quiz-header-step').innerText = `お悩み相談：${stepData.stepText}`;
+            document.getElementById('quiz-header-desc').innerText = stepData.desc;
+
+            // Render Messages
+            const chatScreen = document.getElementById('quiz-chat-screen');
+            chatScreen.innerHTML = '';
+            
+            stepData.messages.forEach(msg => {
+                const isFriend = msg.sender === 'friend';
+                const msgHtml = isFriend ? `
+                    <div class="flex items-start space-x-2 max-w-[85%] fade-in">
+                        <div class="w-6 h-6 rounded-full bg-stone-200 flex items-center justify-center text-[10px] text-stone-500 shrink-0">友</div>
+                        <div class="bg-stone-100 text-stone-700 text-xs p-3 rounded-2xl rounded-tl-none leading-relaxed">
+                            ${msg.text}
+                        </div>
+                    </div>
+                ` : `
+                    <div class="flex items-start justify-end space-x-2 max-w-[85%] ml-auto fade-in">
+                        <div class="bg-emerald-50 text-emerald-800 border border-emerald-100 text-xs p-3 rounded-2xl rounded-tr-none leading-relaxed">
+                            ${msg.text}
+                        </div>
+                    </div>
+                `;
+                chatScreen.insertAdjacentHTML('beforeend', msgHtml);
+            });
+
+            // Prompt text
+            chatScreen.insertAdjacentHTML('beforeend', `
+                <p class="text-[10px] text-center text-stone-400 my-4 fade-in">— ${stepData.prompt} —</p>
+            `);
+
+            // Render Choices
+            const choicesContainer = document.getElementById('quiz-choices-container');
+            choicesContainer.innerHTML = '';
+            
+            stepData.choices.forEach((choice, idx) => {
+                const choiceBtn = document.createElement('button');
+                choiceBtn.className = "w-full text-left p-3 text-xs rounded-xl border border-stone-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/30 transition text-stone-700 leading-relaxed fade-in";
+                choiceBtn.innerHTML = `
+                    <span class="font-bold text-stone-400 mr-1">${idx + 1}:</span> ${choice.text}
+                `;
+                
+                choiceBtn.onclick = () => {
+                    if (choice.next) {
+                        currentDiagStep = choice.next;
+                        renderDiagStep();
+                    } else if (choice.result) {
+                        showDiagResult(choice.result);
+                    }
+                };
+                choicesContainer.appendChild(choiceBtn);
+            });
+
+            // Scroll to bottom
+            chatScreen.scrollTop = chatScreen.scrollHeight;
+        }
+
+        function showDiagResult(resultKey) {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.classList.remove('hidden');
+
+            const data = resultDataMap[resultKey];
+            if (!data) return;
+
+            document.getElementById('result-type-name').innerText = data.name;
+            
+            const statusBlock = document.getElementById('result-status-block');
+            statusBlock.className = `p-4 rounded-xl text-xs leading-relaxed ${data.bgClass}`;
+            statusBlock.innerHTML = data.status;
+
+            document.getElementById('result-advice').innerText = data.advice;
+        }
+
+        function resetDiag() {
+            initDiag();
+        }
+
+        // --- Part 2: Jobs Navigation Logic ---
+        const jobData = {
+            school: {
+                meta: "教育の分野（スクールカウンセラーなど）",
+                title: "学校で子どもたちを支える心理士",
+                study: "大学では「教育心理学」や「発達心理学」を学び、いじめ、不登校、子どもの心身の成長プロセスを深く学びます。高校の『倫理』や『現代社会』は基礎作りにぴったりです。",
+                license: "文部科学省の要件により、国家資格「公認心理師」または「臨床心理士」が必要となるケースがほとんどです。",
+                timeline: [
+                    { time: "08:30", action: "出勤・本日の相談スケジュールの調整" },
+                    { time: "10:00", action: "1人目：生徒との面接（学校の人間関係について聴く）" },
+                    { time: "12:00", action: "昼食（静かに心をリセット・1人の時間）" },
+                    { time: "14:00", action: "2人目：保護者（お母さん）とのカウンセリング・面談" },
+                    { time: "16:00", action: "先生方との情報共有ミーティング（カウンセラーの主観を俯瞰的な視点で共有）" }
+                ]
+            },
+            hospital: {
+                meta: "医療の分野（医療心理士など）",
+                title: "病院・クリニックで心身のケアを行う心理士",
+                study: "「臨床心理学概論」や「精神医学」を学び、うつ病や発達障害、脳の仕組み、お薬についての基礎知識を学びます。高校の『生物』がとても相性の良い教科です。",
+                license: "医療の現場では医師と連携するため、実質的に国家資格「公認心理師」の保有が求められます。",
+                timeline: [
+                    { time: "09:00", action: "ミーティング・主治医や看護師とのカンファレンス" },
+                    { time: "10:30", action: "入院中の患者さんへの心理検査（客観的なデータを取る）" },
+                    { time: "13:00", action: "外来患者さんへの認知行動療法カウンセリング" },
+                    { time: "15:00", action: "心理検査のスコア作成と主治医へのカルテ記述（俯瞰した分析）" }
+                ]
+            },
+            company: {
+                meta: "産業の分野（産業カウンセラーなど）",
+                title: "企業の中で働く大人のメンタルを守る心理士",
+                study: "「産業・組織心理学」や「社会心理学」を学びます。仕事のストレス、職場のハラスメント、モチベーション、集団の心理学を勉強します。",
+                license: "「公認心理師」のほか、仕事探しの支援もできる「キャリアコンサルタント（国家資格）」を取得するルートも非常に人気です。",
+                timeline: [
+                    { time: "09:30", action: "出勤・社員向けストレスチェックデータの分析" },
+                    { time: "11:00", action: "休職中（休んでいる）社員の方との復職に向けた面談" },
+                    { time: "14:00", action: "メンタルヘルス予防に関する管理職向けのオンライン研修講義" },
+                    { time: "16:30", action: "人事部担当者との面談ルール等の打合せ（守秘義務を意識しながら）" }
+                ]
+            },
+            court: {
+                meta: "司法・犯罪の分野（家庭裁判所調査官など）",
+                title: "裁判所や鑑別所で更生をサポートする心理士",
+                study: "「犯罪心理学」や「司法心理学」を学び、非行に走ってしまった理由や、家族環境が心に与えた影響を深く客観的に見つめる目を養います。",
+                license: "国家公務員試験（家庭裁判所調査官や法務技官など）の受験に合格する必要があります。公認心理師資格がとても優遇されます。",
+                timeline: [
+                    { time: "08:45", action: "出勤・少年鑑別所などの担当案件データの読み込み" },
+                    { time: "10:00", action: "少年との面接（じっくり話を聞きながら、背景を分析する）" },
+                    { time: "13:30", action: "少年のご両親からの聞き取り調査" },
+                    { time: "15:30", action: "裁判官へ提出するための「処遇勧告（どうすれば立ち直れるか）」レポート作成" }
+                ]
+            }
+        };
+
+        function openJobDetails(jobKey) {
+            const data = jobData[jobKey];
+            if (!data) return;
+
+            document.getElementById('job-meta').innerText = data.meta;
+            document.getElementById('job-title').innerText = data.title;
+            document.getElementById('job-study').innerText = data.study;
+            document.getElementById('job-license').innerText = data.license;
+
+            const timelineBox = document.getElementById('job-timeline');
+            timelineBox.innerHTML = '';
+            data.timeline.forEach(step => {
+                const stepEl = document.createElement('div');
+                stepEl.className = "flex space-x-2 items-center text-xs text-stone-600";
+                stepEl.innerHTML = `
+                    <span class="w-12 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded text-center shrink-0">${step.time}</span>
+                    <span class="text-stone-500">${step.action}</span>
+                `;
+                timelineBox.appendChild(stepEl);
+            });
+
+            document.getElementById('job-details-modal').classList.remove('hidden');
+        }
+
+        function closeJobDetails() {
+            document.getElementById('job-details-modal').classList.add('hidden');
+        }
+
+        // --- Part 3: Route Simulation Logic ---
+        let routeStep = 0;
+        let userAnswers = {};
+
+        const routeQuestions = [
+            "Q1. 将来は大学院（大学卒業後さらに2年間）まで進んで、お勉強を極めたい気持ちがありますか？",
+            "Q2. 病院や学校など、公的な現場でも働ける『国家資格（公認心理師）』をダブルで狙いたいですか？",
+            "Q3. できるだけ早いうちからお給料をもらいながら、働きつつ実務で資格を目指したいですか？"
+        ];
+
+        function resetRouteQuiz() {
+            routeStep = 0;
+            userAnswers = {};
+            document.getElementById('route-result-box').classList.add('hidden');
+            document.getElementById('route-quiz-box').classList.remove('hidden');
+            showRouteQuestion();
+        }
+
+        function showRouteQuestion() {
+            document.getElementById('route-question').innerText = routeQuestions[routeStep];
+        }
+
+        function handleRouteAnswer(answer) {
+            userAnswers[routeStep] = answer;
+            
+            // Decisive routing pathways
+            if (routeStep === 0) {
+                if (answer === true) {
+                    // Wants grad school -> Ask Q2
+                    routeStep = 1;
+                    showRouteQuestion();
+                } else {
+                    // No grad school -> Ask Q3
+                    routeStep = 2;
+                    showRouteQuestion();
+                }
+            } else if (routeStep === 1) {
+                // Wants grad school, Q2 is about absolute double licenses
+                showRouteResult(answer ? 'route-royal' : 'route-royal'); 
+            } else if (routeStep === 2) {
+                // No grad school, Q3 is about working while studying
+                showRouteResult(answer ? 'route-work' : 'route-straight');
+            }
+        }
+
+        const routeDataMap = {
+            'route-royal': {
+                name: "① 王道！大学4年間 ＋ 大学院2年ルート",
+                desc: "公認心理師（国家資格）と臨床心理士のダブル取得を目指せる、一番確実で王道なルート。じっくりと心のプロとしての基礎からセルフケアまで幅広く身につけることができます。",
+                steps: [
+                    "<strong>高校時代：</strong> 心理学部、または公認心理師対応の学科がある大学を探す",
+                    "<strong>大学（4年間）：</strong> 心理学の基礎。公認心理師に必要な単位を取得します",
+                    "<strong>大学院（2年間）：</strong> 実際の患者さんを前にしたカウンセリング実習や、より専門的な臨床技術を体得",
+                    "<strong>修了：</strong> 国家試験を受け、公認心理師として教育・医療などの様々なプロへ！"
+                ]
+            },
+            'route-work': {
+                name: "② 働きながら！大学4年間 ＋ 実務経験2年ルート",
+                desc: "大学院へは進学せず、国が定めた施設（病院や福祉施設など）で、実際にお金をもらって働きながら2年間の経験を経て国家試験に挑むルート。経済的に自立しながら頑張りたい方向けです。",
+                steps: [
+                    "<strong>高校・大学（4年間）：</strong> 公認心理師の単位が取得できる指定大学を卒業する",
+                    "<strong>実務（2年間）：</strong> 国から指定を受けた病院、福祉施設等に就職し、お給料をもらいながら現場実習",
+                    "<strong>国家試験：</strong> 2年間の実務実績を国に証明し、公認心理師試験を受験"
+                ]
+            },
+            'route-straight': {
+                name: "③ ストレート！大学4年間（民間・一般就職）ルート",
+                desc: "「国家資格」に縛られず、大学4年間で心理学を学んでそのまま一般企業などに就職する道。実は、企業の企画や人事（社員のメンタル相談）など、心理の知恵を最も広く活かせる魅力的なルートです。",
+                steps: [
+                    "<strong>大学（4年間）：</strong> 認知、社会、産業心理学など、自分の好きな心理学をマイペースに学ぶ",
+                    "<strong>就職活動：</strong> 一般企業（人事部、マーケティング、商品開発）、公務員（児童相談所など）、福祉業界などを目指す",
+                    "<strong>活躍：</strong> 資格に縛られず、心理学で学んだ「共感×俯瞰」をビジネスの最前線で武器に大活躍！"
+                ]
+            }
+        };
+
+        function showRouteResult(routeKey) {
+            document.getElementById('route-quiz-box').classList.add('hidden');
+            const resultBox = document.getElementById('route-result-box');
+            resultBox.classList.remove('hidden');
+
+            const data = routeDataMap[routeKey];
+            document.getElementById('route-name').innerText = data.name;
+            document.getElementById('route-description').innerText = data.desc;
+
+            const stepsContainer = document.getElementById('route-timeline-steps');
+            stepsContainer.innerHTML = '';
+            data.steps.forEach(stepText => {
+                const stepEl = document.createElement('div');
+                stepEl.className = "relative space-y-1";
+                stepEl.innerHTML = `
+                    <span class="absolute -left-[30px] top-1.5 w-2 h-2 rounded-full bg-emerald-600"></span>
+                    <p class="text-xs text-stone-600 leading-relaxed">${stepText}</p>
+                `;
+                stepsContainer.appendChild(stepEl);
+            });
+        }
+
+        // --- Part 4: AI Chat Widget Logic ---
+        function toggleChat() {
+            const chatWin = document.getElementById('chat-window');
+            const openBtn = document.getElementById('chat-open-btn');
+            if (chatWin.classList.contains('hidden')) {
+                chatWin.classList.remove('hidden');
+                openBtn.classList.add('hidden');
+            } else {
+                chatWin.classList.add('hidden');
+                openBtn.classList.remove('hidden');
+            }
+        }
+
+        function openChatWindow() {
+            const chatWin = document.getElementById('chat-window');
+            const openBtn = document.getElementById('chat-open-btn');
+            chatWin.classList.remove('hidden');
+            openBtn.classList.add('hidden');
+            // Scroll user down to chat input
+            document.getElementById('chat-input').focus();
+        }
+
+        function handleChatSubmit(event) {
+            event.preventDefault();
+            const inputEl = document.getElementById('chat-input');
+            const messageText = inputEl.value.trim();
+            if (!messageText) return;
+
+            // Render User Message
+            addChatMessage(messageText, 'user');
+            inputEl.value = '';
+
+            // Simulate Think & Bot Response
+            setTimeout(() => {
+                const botReply = generateAICounselorReply(messageText);
+                addChatMessage(botReply, 'bot');
+            }, 1000);
+        }
+
+        function addChatMessage(text, sender) {
+            const container = document.getElementById('chat-messages');
+            const messageRow = document.createElement('div');
+            messageRow.className = sender === 'user' ? "flex items-start justify-end space-x-2" : "flex items-start space-x-2 max-w-[85%]";
+
+            if (sender === 'user') {
+                messageRow.innerHTML = `
+                    <div class="bg-emerald-700 text-white p-2.5 rounded-xl rounded-tr-none leading-relaxed text-xs">
+                        ${escapeHTML(text)}
+                    </div>
+                `;
+            } else {
+                messageRow.innerHTML = `
+                    <div class="w-5 h-5 rounded-full bg-stone-800 flex items-center justify-center text-[8px] text-white shrink-0">先</div>
+                    <div class="bg-stone-100 text-stone-700 p-2.5 rounded-xl rounded-tl-none leading-relaxed text-xs">
+                        ${text}
+                    </div>
+                `;
+            }
+
+            container.appendChild(messageRow);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Helper to secure user inputs in chat UI
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        // Advanced local QA parser based on user query
+        function generateAICounselorReply(userMsg) {
+            const msg = userMsg.toLowerCase();
+
+            // 1. Stress / mental / illness concern
+            if (msg.includes('病む') || msg.includes('心配') || msg.includes('つらい') || msg.includes('しんどい') || msg.includes('メンタル')) {
+                return "<strong>【共感】</strong> 人の悩みを聞いて自分が潰れてしまわないか、本当に心配だよね。人の苦しみに寄り添える優しい人だからこそ、その痛みがよく分かって不安になるんだと思う。<br><br><strong>【俯瞰】</strong> でもね、心理学ではそれを防ぐための「境界線の引き方」や「セルフケア（スーパービジョン）」を体系的に学びます。プロも一人で耐えるのではなく、チームや仲間と支え合いながら働いています。今から心配しなくても、大学の訓練であなたの優しい心を傷つけずに人を救う盾（スキル）が自然と育っていくから大丈夫だよ。";
+            }
+            // 2. Money / Cost / school fee
+            if (msg.includes('お金') || msg.includes('学費') || msg.includes('奨学金') || msg.includes('親')) {
+                return "<strong>【共感】</strong> 6年間通うとなると、学費や親御さんへの負担がすごく気にかかるよね。その優しさはとても尊いものです。<br><br><strong>【俯瞰】</strong> 大学院でも使える「給付型奨学金（返す必要がないもの）」や「専門学校などの各種特待制度」、さらに「働きながら2年間実務経験を積んで国家資格を目指すルート」なども用意されています。まずは各大学が用意しているサポート制度や学資金の情報を調べて、親御さんと一緒にパンフレットを読んでみるのがおすすめです！";
+            }
+            // 3. Subject / Study difficulty / Grades
+            if (msg.includes('勉強') || msg.includes('教科') || msg.includes('成績') || msg.includes('頭悪い')) {
+                return "<strong>【共感】</strong> 「心理学の勉強は難しそうだし、今の私の成績でついていけるかな…」と不安になるのは当然のステップだよ。<br><br><strong>【俯瞰】</strong> 大事なのは高校の時点ですべてを知っている必要はないということ。大学の勉強は全員がゼロからのスタートです。まずは高校の『倫理』や『現代社会』『生物』などに少しでも興味を持てれば完璧です。相手を傷つけずに「聴く」姿勢そのものが最高の勉強なので、普段の友達との会話をちょっと意識することから始めてみようね。";
+            }
+            // 4. Qualification / Career
+            if (msg.includes('資格') || msg.includes('公認心理師') || msg.includes('就職') || msg.includes('職業')) {
+                return "<strong>【共感】</strong> 公認心理師や臨床心理士など、似た言葉が多くてどれを目指せばいいか迷ってしまうよね。<br><br><strong>【俯瞰】</strong> 今の日本のトレンドは、国家資格である「公認心理師」が基本になっています。でも、お仕事図鑑にもあるように「企業で活躍する」場合は無理に国家資格を取らなくても、大学4年卒で一般企業の人事部や企画開発、キャリアアドバイザーになる道も驚くほどたくさんあるよ。あなたの理想のライフスタイルをじっくり見つけていこう。";
+            }
+
+            // General friendly counselor fallback reply
+            return "<strong>【共感】</strong> その想いや悩み、とても大切な一歩だね。進路を本気で考えて真剣に向き合っているからこそ、そういう疑問が出てくるんだよ。<br><br><strong>【俯瞰】</strong> 今できるいちばん小さな一歩は、まずは「私はどんなカウンセラーになりたいかな？」と心穏やかに想像してみること。何事も急がず、まずはこのナビを色々と触りながら、自分の心地よい「心との距離」を見つめてみてくださいね。いつでも応援していますよ。";
+        }
+    </script>
+</body>
+</html>
